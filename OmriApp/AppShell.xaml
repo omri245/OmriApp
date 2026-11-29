@@ -6,9 +6,28 @@
     xmlns:local="clr-namespace:OmriApp"
     Title="OmriApp">
 
-    <ShellContent
+    <!--<ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Route="MainPage" />-->
 
+    <FlyoutItem Title="Home" Icon="home.png">
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="דף ראשון" Icon="user.png">
+            <ShellContent
+                Title="דף ראשון"
+                ContentTemplate="{DataTemplate local:FirstPage}"
+                Route="FirstPage" />
+
+    </FlyoutItem>
+    <FlyoutItem Title="דף שני" Icon="settings.png">
+        <ShellContent
+            Title="דף שני"
+            ContentTemplate="{DataTemplate local:SecondPage}"
+            Route="SecondPage" />
+    </FlyoutItem>
 </Shell>

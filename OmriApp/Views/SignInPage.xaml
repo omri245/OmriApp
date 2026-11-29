@@ -16,7 +16,8 @@
         </LinearGradientBrush>
         
     </ContentPage.Background>
-    <VerticalStackLayout
+    <ScrollView>
+        <VerticalStackLayout
         Padding="30"
         Spacing="25"
         VerticalOptions="Center">
@@ -96,4 +97,5 @@
             TextColor="{Binding MessageColor}"/>
 
     </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
