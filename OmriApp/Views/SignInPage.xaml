@@ -21,11 +21,7 @@
         Padding="30"
         Spacing="25"
         VerticalOptions="Center">
-        <Border
-            Padding="10"
-            Stroke="#ccc"
-            StrokeShape="RoundRectangle 8"
-            StrokeThickness="1">
+            <Border Style="{StaticResource FormEntryBorder}">
             <Entry  
                 Text="{Binding UserName}"
                 Keyboard="Email"
@@ -34,11 +30,7 @@
                 TextColor="Wheat"
                 ReturnType="Go"/>
         </Border>
-        <Border
-            Padding="10"
-            Stroke="#ccc"
-            StrokeShape="RoundRectangle 8"
-            StrokeThickness="1">
+            <Border Style="{StaticResource FormEntryBorder}">
             <Grid
                 Padding="10"
                 ColumnDefinitions="*,Auto"
