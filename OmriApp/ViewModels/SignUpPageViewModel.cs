@@ -14,18 +14,20 @@ namespace OmriApp.ViewModels
     public partial class SignUpPageViewModel : ObservableObject
     {
         INavigation _navigation;
+        [ObservableProperty]
         private string? _firstName;
+        [ObservableProperty]
         private string? _lastName;
+        [ObservableProperty]
         private string? _email;
+        [ObservableProperty]
         private string? _password;
+        [ObservableProperty]
         private string? _mobile;
-
         [ObservableProperty]
         private bool _entryAsPassword;
-
         [ObservableProperty]
         private string? _passwordIconCode;
-
         [ObservableProperty]
         private string? _errorMessage;
 

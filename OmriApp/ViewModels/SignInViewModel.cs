@@ -117,9 +117,14 @@ namespace OmriApp.ViewModels
         // Commands
         public ICommand ShowPasswordCommand { get; }
         public ICommand SignInCommand { get; }
+        //public ICommand? GoToSignUpCommand { get; }
 
         public SignInViewModel(INavigation navigation)
         {
+            EntryAsPassword = true;
+            _dBMokup = new DBMokup();
+            _navigation = navigation;
+
             ShowPasswordCommand = new Command(() => 
             {
                 if (!EntryAsPassword)
@@ -128,15 +133,10 @@ namespace OmriApp.ViewModels
                     TogglePasswordButtonText = FontHelper.OPEN_EYE_ICON;
                 EntryAsPassword = !EntryAsPassword;
             });
-
             SignInCommand = new Command(OnSignInButtonClicked, CanSignIn);
-
-            TogglePasswordButtonText = FontHelper.CLOSED_EYE_ICON;
-
-            _navigation = navigation;
-            EntryAsPassword = true;
-            _dBMokup = new DBMokup();
-
+            TogglePasswordButtonText = FontHelper.CLOSED_EYE_ICON; 
+            //GoToSignUpCommand = new Command(async () => await _navigation!.PushAsync(new SignUpPage()));
+           
             if (_isDebugMode)
             {
                 UserName = "admin@mail.com";
@@ -145,10 +145,20 @@ namespace OmriApp.ViewModels
         }
 
         [RelayCommand]
-        private async void GoToSignUp()
+        private async Task GoToSignUp()
         {
-            await _navigation.PushAsync(new SignUpPage());
+            try
+            {
+                await _navigation.PushAsync(new SignUpPage());
+            }
+            catch (Exception ex)
+            {
+                string msg = ex.Message;
+
+            }
+            
         }
+
         void OnSignInButtonClicked()
         {
             if (_dBMokup!.IsExist(UserName, UserPassword))
