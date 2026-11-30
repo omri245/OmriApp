@@ -6,13 +6,16 @@
     xmlns:views="clr-namespace:OmriApp.ViewModels"
     Title="SignUpPage"
     x:DataType="views:SignUpPageViewModel">
+    
     <ContentPage.Background>
         <LinearGradientBrush StartPoint=" 0,0 " EndPoint=" 1,1 ">
             <GradientStop Offset=" 0.0  " Color="#004FF9" />
             <GradientStop Offset=" 1.0 " Color="#FFF94C" />
         </LinearGradientBrush>
     </ContentPage.Background>
-    <Grid ColumnDefinitions="*,8*,*" RowDefinitions="*,4*,*">
+
+    <ScrollView>
+        <Grid ColumnDefinitions="*,8*,*" RowDefinitions="*,4*,*">
         <HorizontalStackLayout
             Grid.Column=" 1"
             HorizontalOptions="Center"
@@ -22,8 +25,8 @@
                 Text="Create Account"
                 TextColor="White" />
         </HorizontalStackLayout>
-        <!--<ScrollView>-->
-            <VerticalStackLayout
+
+        <VerticalStackLayout
             Grid.Row="1"
             Grid.Column="1">
             <Border Style="{StaticResource FormEntryBorder}">
@@ -87,37 +90,24 @@
                 FontSize="20"
                 HeightRequest="70"
                 Text="Sign Up"
-                TextColor="White" />
-            <!--<HorizontalStackLayout
-                HorizontalOptions="Center"
-                VerticalOptions="Center">
-                <Label
-                    Margin="14,0,0,0"
-                    FontSize=" 16 "
-                    Text="Already have an account?"
-                    TextColor="White"
-                    VerticalTextAlignment="Center" />
-                <Button
-                    BackgroundColor="Transparent"
-                    FontSize="16"
-                    Text=" SignIn"
-                    TextColor="BlueViolet" />
-            </HorizontalStackLayout>-->
-                
+                TextColor="White"
+                Command="{Binding SignUpCommand}"/>
+
             <HorizontalStackLayout
                 HorizontalOptions="Center"
                 VerticalOptions="Center">
                 <Label
-                Text="Already have an acount"
-                VerticalOptions="Center">
+                    Text="Already have an acount"
+                    VerticalOptions="Center">
                 </Label>
                 <Button
-                BackgroundColor="Transparent"
-                Text="Sign in"
-                Command="{Binding GoToSignInCommand}">
+                    BackgroundColor="Transparent"
+                    Text="Sign in"
+                    Command="{Binding GoToSignInCommand}">
                 </Button>
             </HorizontalStackLayout>
         </VerticalStackLayout>
     <!--</ScrollView>-->
     </Grid>
+    </ScrollView>
 </ContentPage>

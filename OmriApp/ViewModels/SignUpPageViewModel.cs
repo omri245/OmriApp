@@ -47,6 +47,7 @@ namespace OmriApp.ViewModels
                 EntryAsPassword = !EntryAsPassword;
             });
         }
+
         [RelayCommand]
         private void SignUp()
         {
@@ -71,6 +72,7 @@ namespace OmriApp.ViewModels
         {
             await _navigation.PushAsync(new SignInPage());
         }
+
         private bool Validate()
         {
             return true;
