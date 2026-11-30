@@ -147,16 +147,7 @@ namespace OmriApp.ViewModels
         [RelayCommand]
         private async Task GoToSignUp()
         {
-            try
-            {
-                await _navigation.PushAsync(new SignUpPage());
-            }
-            catch (Exception ex)
-            {
-                string msg = ex.Message;
-
-            }
-            
+                await _navigation.PushAsync(new SignUpPage());   
         }
 
         void OnSignInButtonClicked()

@@ -11,9 +11,9 @@ namespace OmriApp
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new SignInPage());
-            //var navPage = new NavigationPage(new SignUpPage());
-            //return new Window(navPage);
+            //return new Window(new SignInPage());
+            var navPage = new NavigationPage(new SignInPage());
+            return new Window(navPage);
         }
     }
 }

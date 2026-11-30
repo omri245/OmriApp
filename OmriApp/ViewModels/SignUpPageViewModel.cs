@@ -32,11 +32,10 @@ namespace OmriApp.ViewModels
         private string? _errorMessage;
 
         public ICommand? ShowPasswordCommand { get; }
-        public ICommand? GoToSignIpCommand { get; }
 
         public SignUpPageViewModel(INavigation navigation)
         {
-            GoToSignIpCommand = new Command(async () => await _navigation!.PushAsync(new SignUpPage()));
+            _navigation = navigation;
             EntryAsPassword = true;
             PasswordIconCode = FontHelper.OPEN_EYE_ICON;
             ShowPasswordCommand = new Command(() =>
@@ -47,7 +46,6 @@ namespace OmriApp.ViewModels
                     PasswordIconCode = FontHelper.OPEN_EYE_ICON;
                 EntryAsPassword = !EntryAsPassword;
             });
-            _navigation = navigation;
         }
         [RelayCommand]
         private void SignUp()
@@ -68,6 +66,11 @@ namespace OmriApp.ViewModels
             }
         }
 
+        [RelayCommand]
+        private async Task GoToSignIn()
+        {
+            await _navigation.PushAsync(new SignInPage());
+        }
         private bool Validate()
         {
             return true;
