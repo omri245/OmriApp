@@ -4,6 +4,9 @@
              x:Class="OmriApp.Views.MainPage"
              Title="MainPage">
     <VerticalStackLayout>
-        
+        <Label
+            Text="Welcome to admin page!"
+        VerticalOptions="Center" 
+        HorizontalOptions="Center" />
     </VerticalStackLayout>
 </ContentPage>

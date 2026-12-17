@@ -1,9 +1,11 @@
-﻿using OmriApp.Views;
+﻿using OmriApp.Models;
+using OmriApp.Views;
 
 namespace OmriApp
 {
     public partial class App : Application
     {
+        public AppUser CurrentUser { get; set; }
         public App()
         {
             InitializeComponent();

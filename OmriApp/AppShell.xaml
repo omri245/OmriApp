@@ -3,15 +3,40 @@
     x:Class="OmriApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:OmriApp"
+    xmlns:local="clr-namespace:OmriApp.Views"
     Title="OmriApp">
 
-    <!--<ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />-->
+    <ShellContent
+    Title="Home"
+    ContentTemplate="{DataTemplate local:MainPage}"
+    Route="MainPage" />
+    
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+            <Button
+                Margin="5"
+                BackgroundColor="Wheat"
+                Command="{Binding LogoutCommand}"
+                FontSize="24"
+                FontFamily="MaterialSymbols1"
+                TextColor="Black"
+                Text="&#xe9ba;"
+                HorizontalOptions="Start"/>
+            <!--IsAdmin Option-->
+            <Button
+                Margin="0,5,5,5"
+                BackgroundColor="Wheat"
+                FontSize="24"
+                FontFamily="MaterialSymbols1"
+                TextColor="Black"
+                Text="&#xf02e;"
+                HorizontalOptions="Start"
+                IsVisible="{Binding IsAdmin}"/>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
 
-    <FlyoutItem Title="Home" Icon="home.png">
+
+    <!--<FlyoutItem Title="Home" Icon="home.png">
         <ShellContent
             Title="Home"
             ContentTemplate="{DataTemplate local:MainPage}"
@@ -29,5 +54,5 @@
             Title="דף שני"
             ContentTemplate="{DataTemplate local:SecondPage}"
             Route="SecondPage" />
-    </FlyoutItem>
+    </FlyoutItem>-->
 </Shell>
