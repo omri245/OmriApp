@@ -11,6 +11,7 @@ using System.Windows.Input;
 
 namespace OmriApp.ViewModels
 {
+    //New SignUp Branch
     public partial class SignUpPageViewModel : ObservableObject
     {
         INavigation _navigation;
