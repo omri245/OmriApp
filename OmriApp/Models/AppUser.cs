@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OmriApp.Models
 {
-    internal class AppUser
+    public class AppUser
     {
         public string? Username { get; set; }
         public string? UserPassword { get; set; }
